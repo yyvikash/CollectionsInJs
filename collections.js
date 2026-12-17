@@ -103,6 +103,12 @@ const dropWhile = function (items, predicate) {
   return result.toReversed();
 };
 
+const dedupe = function (items) {
+  return items.reduce((acc, element) => {
+    return element === acc.at(-1) ? acc : [...acc, element];
+  }, []);
+};
+
 module.exports = {
   partitionBy,
   orderBy,
@@ -116,4 +122,5 @@ module.exports = {
   takeWhile,
   dropWhile,
   distinct,
+  dedupe,
 };

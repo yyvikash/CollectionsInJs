@@ -298,3 +298,23 @@ describe("Testing distinct...", () => {
     assert.deepStrictEqual(c.distinct([1, 1, 1, 1, 1, 1]), [1]);
   });
 });
+
+describe("Testing dedupe...", () => {
+  it("Case - 1", () => {
+    assert.deepStrictEqual(
+      c.dedupe([1, 2, 3, 3, 2, 1, 1, 4, 2, 5]),
+      [1, 2, 3, 2, 1, 4, 2, 5],
+    );
+  });
+
+  it("Case - 2", () => {
+    assert.deepStrictEqual(
+      c.dedupe(["Hi", "Hi", "Hi", "js", "raylib", "js", "world"]),
+      ["Hi", "js", "raylib", "js", "world"],
+    );
+  });
+
+  it("Case - 3", () => {
+    assert.deepStrictEqual(c.dedupe([1, 1, 1, 2, 1, 1, 1]), [1, 2, 1]);
+  });
+});
