@@ -1,5 +1,5 @@
-const unique = (arr) => {
-  return arr.reduce((acc, element) => {
+const distinct = (items) => {
+  return items.reduce((acc, element) => {
     return acc.includes(element) ? acc : [...acc, element];
   }, []);
 };
@@ -39,11 +39,13 @@ const orderBy = function (items, selectValue, direction) {
 };
 
 const difference = function (items, excludedItems) {
-  return unique(items).filter((element) => !excludedItems.includes(element));
+  return distinct(items).filter((element) => !excludedItems.includes(element));
 };
 
 const intersection = function (firstItems, secondItems) {
-  return unique(firstItems).filter((element) => secondItems.includes(element));
+  return distinct(firstItems).filter((element) =>
+    secondItems.includes(element),
+  );
 };
 
 const drop = function (items, count) {
@@ -113,4 +115,5 @@ module.exports = {
   compact,
   takeWhile,
   dropWhile,
+  distinct,
 };

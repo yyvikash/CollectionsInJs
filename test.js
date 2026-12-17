@@ -278,3 +278,23 @@ describe("Testing dropWhile...", () => {
     );
   });
 });
+
+describe("Testing distinct...", () => {
+  it("Case - 1", () => {
+    assert.deepStrictEqual(
+      c.distinct([1, 2, 3, 3, 2, 1, 1, 4, 2, 5]),
+      [1, 2, 3, 4, 5],
+    );
+  });
+
+  it("Case - 2", () => {
+    assert.deepStrictEqual(
+      c.distinct(["Hi", "Hello", "Hi", "js", "raylib", "js", "world"]),
+      ["Hi", "Hello", "js", "raylib", "world"],
+    );
+  });
+
+  it("Case - 3", () => {
+    assert.deepStrictEqual(c.distinct([1, 1, 1, 1, 1, 1]), [1]);
+  });
+});
