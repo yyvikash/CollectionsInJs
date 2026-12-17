@@ -90,6 +90,17 @@ const takeWhile = function (items, predicate) {
   return result;
 };
 
+const dropWhile = function (items, predicate) {
+  const result = items.toReversed();
+
+  for (const element of items) {
+    if (!predicate(element)) break;
+    result.pop();
+  }
+
+  return result.toReversed();
+};
+
 module.exports = {
   partitionBy,
   orderBy,
@@ -101,4 +112,5 @@ module.exports = {
   chunk,
   compact,
   takeWhile,
+  dropWhile,
 };

@@ -252,3 +252,29 @@ describe("Testing takeWhile...", () => {
     );
   });
 });
+
+describe("Testing dropWhile...", () => {
+  it("Case - 1", () => {
+    assert.deepStrictEqual(
+      c.takeWhile([1, 2, 3, 4, 5, 6, 7, 8, 9], (n) => n < 7),
+      [7, 8, 9],
+    );
+  });
+
+  it("Case - 2", () => {
+    assert.deepStrictEqual(
+      c.takeWhile(
+        [20, 30, 40, 50, 60, 70, 80, 90],
+        (n) => n % 3 === 0 || n % 4 === 0,
+      ),
+      [20, 30, 40],
+    );
+  });
+
+  it("Case - 3", () => {
+    assert.deepStrictEqual(
+      c.takeWhile([1, -2, 3, -4, -5, 6], (n) => n ** 3 > 0),
+      [1],
+    );
+  });
+});
